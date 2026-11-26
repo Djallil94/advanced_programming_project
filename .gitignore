@@ -1,0 +1,54 @@
+# Build output
+target/
+build/
+out/
+bin/
+*.class
+*.jar
+*.war
+
+# Maven wrapper cache
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.settings/
+.project
+.classpath
+.factorypath
+
+# Language servers
+.metals/
+.bloop/
+.bsp/
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+*.local
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and local databases
+*.log
+logs/
+*.mv.db
+*.trace.db
+*.lock.db
