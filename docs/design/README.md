@@ -4,6 +4,24 @@ The Information Systems Modeling (ISM) students designed the solution we have to
 implement. This folder documents how their design maps onto our implementation, so that
 every technical decision can be traced back to the design it comes from.
 
+## Authoritative baseline
+
+Three documents form the baseline we implement, in this order of authority:
+
+| Document | Content |
+|---|---|
+| `UC_diagram.pdf` | Actors, UC1–UC16 catalogue, general and per-actor use-case diagrams |
+| `Class_Diagram.pdf` | Class diagram, data dictionary, enumerations, associations |
+| `2-Manage_User.pdf` | Template of a detailed use case (scenarios, rules, MVC sequence diagrams, HMI prototypes) |
+
+They are other students' work and are **not committed** here. Their size, hash, date and
+shared location are registered in [`baseline/PROVENANCE.md`](baseline/PROVENANCE.md) —
+always work from that version.
+
+The rest of the ISM package (per-use-case documents from other teams) uses different
+numbering and class names. It is reference only: when it disagrees with the baseline, the
+baseline wins, and the difference goes in the design change log.
+
 ## Where the design package lives
 
 The package distributed in class is 27.7 MB and contains other teams' documents and

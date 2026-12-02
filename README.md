@@ -89,7 +89,8 @@ advanced_programming_project/
 ├── README.md            # this file
 ├── Report.md            # graded report (deliverable 8.1)
 ├── docs/
-│   ├── design/          # ISM design reference: use cases, sequence diagrams, class model, HMI
+│   ├── design/          # ISM baseline provenance + mapping of the ISM package
+│   ├── uml/             # UML phase: use cases, sequence, class, state, activity, HMI
 │   └── architecture/    # architecture diagram and design change log
 ├── backend/             # Spring Boot REST API (to be scaffolded)
 └── frontend/            # web client (to be scaffolded)
@@ -107,6 +108,8 @@ _To be completed once the backend module is scaffolded._
 | Architecture diagram | [`docs/architecture/architecture.md`](docs/architecture/architecture.md) |
 | Design change log | [`docs/architecture/design-change-log.md`](docs/architecture/design-change-log.md) |
 | ISM design reference | [`docs/design/`](docs/design/) |
+| UML phase — plan and conventions | [`docs/uml/README.md`](docs/uml/README.md) |
+| UML phase — backlog | [`docs/uml/backlog.md`](docs/uml/backlog.md) |
 
 ## Deadlines
 
