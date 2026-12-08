@@ -52,3 +52,6 @@ logs/
 *.mv.db
 *.trace.db
 *.lock.db
+
+# Other students' design documents — registered in docs/design/baseline/PROVENANCE.md
+docs/design/baseline/*.pdf
