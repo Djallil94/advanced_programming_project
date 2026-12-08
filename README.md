@@ -89,7 +89,8 @@ advanced_programming_project/
 ├── README.md            # this file
 ├── Report.md            # graded report (deliverable 8.1)
 ├── docs/
-│   ├── design/          # ISM design reference: use cases, sequence diagrams, class model, HMI
+│   ├── design/          # ISM baseline provenance + mapping of the ISM package
+│   ├── uml/             # UML phase: use cases, sequence, class, state, activity, HMI
 │   └── architecture/    # architecture diagram and design change log
 ├── backend/             # Spring Boot REST API (to be scaffolded)
 └── frontend/            # web client (to be scaffolded)
@@ -97,7 +98,66 @@ advanced_programming_project/
 
 ## Getting started
 
-_To be completed once the backend module is scaffolded._
+### Prerequisites
+
+- JDK 21
+- A local PostgreSQL server running on port `5432` (PostgreSQL 19 in this example)
+- IntelliJ IDEA
+
+### 1. Create the local database
+
+Open SQL Shell (`psql`) and connect to the `postgres` database as your local PostgreSQL administrator. Create the application role:
+
+```sql
+CREATE ROLE solvana_app WITH LOGIN;
+```
+
+Set a password for `solvana_app`. Enter it twice when prompted.
+
+```text
+\password solvana_app
+```
+
+Create the database with `solvana_app` as its owner:
+
+```sql
+CREATE DATABASE solvana OWNER solvana_app;
+```
+
+Each developer chooses their own local password.
+
+### 2. Configure the database connection
+
+Create `backend/advanced_programming/.env` next to `pom.xml`:
+
+```dotenv
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/solvana
+SPRING_DATASOURCE_USERNAME=solvana_app
+SPRING_DATASOURCE_PASSWORD=replace_with_your_local_password
+```
+
+Replace the placeholder with your `solvana_app` password. If PostgreSQL runs on a different port, update the URL. Git ignores `.env`, so every team member creates their own copy.
+
+### 3. Run the backend in IntelliJ IDEA
+
+1. Open the repository root in IntelliJ IDEA and select JDK 21 as the project SDK.
+2. If the `backend` module is missing, right-click `backend/advanced_programming/pom.xml` and select **Add as Maven Project**. Wait for Maven to finish syncing.
+3. Go to **Run → Edit Configurations**. Select or create a run configuration for `com.solvanapharma.supplychain.AdvancedProgrammingApplication` using the `backend` module.
+4. With the EnvFile plugin, check **Enable EnvFile**, click **+**, and select `backend/advanced_programming/.env`. Without the plugin, enter the same three values under **Modify options → Environment variables** and keep the configuration local.
+5. Click **Apply**, then **Run**. A successful start logs `Started AdvancedProgrammingApplication`.
+
+If Spring Boot reports a missing data source URL, check that the active run configuration loads the `.env` next to the backend's `pom.xml`.
+
+### Run the tests
+
+Start PostgreSQL and set the three `SPRING_DATASOURCE_*` variables in your terminal. From the repository root in PowerShell, run:
+
+```powershell
+cd backend/advanced_programming
+.\mvnw.cmd test
+```
+
+On macOS or Linux, run `./mvnw test` from the backend module. The IntelliJ EnvFile configuration applies to launches from IntelliJ, so set the variables separately when running Maven from a terminal.
 
 ## Documentation
 
@@ -107,6 +167,8 @@ _To be completed once the backend module is scaffolded._
 | Architecture diagram | [`docs/architecture/architecture.md`](docs/architecture/architecture.md) |
 | Design change log | [`docs/architecture/design-change-log.md`](docs/architecture/design-change-log.md) |
 | ISM design reference | [`docs/design/`](docs/design/) |
+| UML phase — plan and conventions | [`docs/uml/README.md`](docs/uml/README.md) |
+| UML phase — backlog | [`docs/uml/backlog.md`](docs/uml/backlog.md) |
 
 ## Deadlines
 
