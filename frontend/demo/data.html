@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference data &mdash;Solvana Supply Chain Command Center</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <strong>Solvana Pharma</strong>
+      <span>Supply Chain Command Center</span>
+      <div class="role-tag">Administrator</div>
+    </div>
+    <nav class="nav">
+      <div class="section">My workspace</div>
+      <a href="dashboard.html">Dashboard<span class="uc">UC5</span></a><a href="users.html">Manage users<span class="uc">UC2</span></a><a class="active" href="data.html">Reference data<span class="uc">UC4</span></a><a href="alerts.html">Alerts<span class="uc">UC3</span></a>
+      <div class="section">Session</div>
+      <a href="index.html">Switch profile<span class="uc">demo</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      Wireframe demo &mdash;static pages, no API.<br>
+      <a href="index.html">All profiles</a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">Solvana / <strong>Reference data</strong></div>
+      <div class="spacer"></div>
+      <button type="button" class="icon-btn" data-demo="3 open alerts: 1 low stock, 1 near expiry, 1 delay">Alerts 3</button>
+      <div class="user-chip"><span class="avatar">JM</span>Julien Moreau &middot; Administrator</div>
+    </header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Reference data</h1>
+          <div class="subtitle">UC4 &mdash; sites, products, batches, suppliers and transport modes. This is the data every other use case reads: a wrong site or a wrong expiry date breaks the stock view, the FEFO rule and the recall.</div>
+        </div>
+        <div class="actions"><button class="btn" data-demo="Import from CSV (demo).">Import CSV</button></div>
+      </div>
+      
+<div class="card">
+  <div class="tabs" data-tabs="#data-panels">
+    <button class="tab" data-tab="p-sites" aria-selected="true">Sites (258)</button>
+    <button class="tab" data-tab="p-products">Products (1 204)</button>
+    <button class="tab" data-tab="p-batches">Batches (3 890)</button>
+    <button class="tab" data-tab="p-suppliers">Suppliers (10)</button>
+    <button class="tab" data-tab="p-transport">Transport modes (4)</button>
+  </div>
+  <div id="data-panels">
+    <div class="panel" id="p-sites">
+      <div class="toolbar"><input class="input" type="search" placeholder="Search a site" data-filter="#t-sites"><div class="spacer"></div>
+        <button class="btn btn-primary" data-demo="Create a site (demo).">+ New site</button></div>
+      <div id="t-sites"><div class="table-wrap"><table class=""><thead><tr><th>Name</th><th>Type</th><th>Country</th><th class="num">Capacity</th><th>Cold storage</th><th>Active</th></tr></thead><tbody><tr><td>DC Lyon</td><td>Distribution centre</td><td>France</td><td>12 000 pallets</td><td><span class="pill info">Yes</span></td><td><span class="pill ok">Active</span></td></tr><tr><td>DC Frankfurt</td><td>Distribution centre</td><td>Germany</td><td>9 500 pallets</td><td><span class="pill info">Yes</span></td><td><span class="pill ok">Active</span></td></tr><tr><td>DC Memphis</td><td>Distribution centre</td><td>United States</td><td>15 200 pallets</td><td><span class="pill muted">No</span></td><td><span class="pill ok">Active</span></td></tr><tr><td>Pharmacie Bellecour &mdash; Lyon</td><td>Pharmacy</td><td>France</td><td>&mdash;</td><td><span class="pill muted">No</span></td><td><span class="pill ok">Active</span></td></tr><tr><td>CHU Lyon Sud</td><td>Hospital</td><td>France</td><td>&mdash;</td><td><span class="pill muted">No</span></td><td><span class="pill ok">Active</span></td></tr><tr><td>Online channel &mdash; FR</td><td>Online channel</td><td>France</td><td>&mdash;</td><td><span class="pill muted">No</span></td><td><span class="pill ok">Active</span></td></tr></tbody></table></div></div>
+    </div>
+    <div class="panel" id="p-products">
+      <div class="toolbar"><input class="input" type="search" placeholder="Search a product" data-filter="#t-products"><div class="spacer"></div>
+        <button class="btn btn-primary" data-demo="Create a product (demo).">+ New product</button></div>
+      <div id="t-products"><div class="table-wrap"><table class=""><thead><tr><th>Name</th><th>CIP / GTIN</th><th>Temperature sensitive</th><th class="num">Batches</th><th>Unit</th></tr></thead><tbody><tr><td>Vaxigrip Tetra</td><td>3400930001234</td><td><span class="pill danger">Yes</span></td><td>4</td><td>dose</td></tr><tr><td>Amoxicilline 1g</td><td>3400930004521</td><td><span class="pill muted">No</span></td><td>6</td><td>box</td></tr><tr><td>Paracetamol 500mg</td><td>3400930007781</td><td><span class="pill muted">No</span></td><td>11</td><td>box</td></tr><tr><td>Insulin Glargine 100 UI/mL</td><td>3400930009912</td><td><span class="pill danger">Yes</span></td><td>3</td><td>pen</td></tr><tr><td>Salbutamol spray</td><td>3400930011234</td><td><span class="pill muted">No</span></td><td>5</td><td>inhaler</td></tr></tbody></table></div></div>
+    </div>
+    <div class="panel" id="p-batches">
+      <div class="toolbar"><input class="input" type="search" placeholder="Search a batch" data-filter="#t-batches"><div class="spacer"></div>
+        <button class="btn btn-primary" data-demo="Create a batch (demo).">+ New batch</button></div>
+      <div id="t-batches"><div class="table-wrap"><table class=""><thead><tr><th>Batch</th><th>Product</th><th>Expiry date</th><th>Status</th><th class="num">Sites holding it</th></tr></thead><tbody><tr><td>B-2026-118</td><td>Vaxigrip Tetra</td><td>2026-12-30</td><td><span class="pill ok">Released</span></td><td>3</td></tr><tr><td>B-2026-042</td><td>Insulin Glargine</td><td>2027-04-18</td><td><span class="pill ok">Released</span></td><td>2</td></tr><tr><td>B-2025-871</td><td>Amoxicilline 1g</td><td>2026-11-30</td><td><span class="pill danger">Recalled</span></td><td>7</td></tr><tr><td>B-2026-203</td><td>Paracetamol 500mg</td><td>2027-08-01</td><td><span class="pill ok">Released</span></td><td>12</td></tr><tr><td>B-2026-011</td><td>Salbutamol spray</td><td>2026-12-05</td><td><span class="pill muted">Expired</span></td><td>1</td></tr></tbody></table></div></div>
+    </div>
+    <div class="panel" id="p-suppliers">
+      <div class="toolbar"><input class="input" type="search" placeholder="Search a supplier" data-filter="#t-suppliers"><div class="spacer"></div>
+        <button class="btn btn-primary" data-demo="Create a supplier (demo).">+ New supplier</button></div>
+      <div id="t-suppliers"><div class="table-wrap"><table class=""><thead><tr><th>Name</th><th>Registration code</th><th>Country</th><th class="num">Orders</th><th>Active</th></tr></thead><tbody><tr><td>Sanofi</td><td>FR-552-118-002</td><td>France</td><td>42</td><td><span class="pill ok">Active</span></td></tr><tr><td>Pfizer</td><td>BE-0412-774-19</td><td>Belgium</td><td>18</td><td><span class="pill ok">Active</span></td></tr><tr><td>Novartis</td><td>DE-8123-441-07</td><td>Germany</td><td>27</td><td><span class="pill ok">Active</span></td></tr><tr><td>Fresenius Kabi</td><td>DE-9901-223-88</td><td>Germany</td><td>9</td><td><span class="pill ok">Active</span></td></tr><tr><td>Teva</td><td>NL-2210-665-31</td><td>Netherlands</td><td>14</td><td><span class="pill muted">Inactive</span></td></tr></tbody></table></div></div>
+    </div>
+    <div class="panel" id="p-transport">
+      <div id="t-transport"><div class="table-wrap"><table class=""><thead><tr><th>Code</th><th>Mode</th><th>Cold chain</th><th class="num">Average cost (EUR)</th><th class="num">Average delay</th></tr></thead><tbody><tr><td>REFRIGERATED_TRUCK</td><td>Refrigerated truck</td><td><span class="pill info">Yes</span></td><td>480</td><td>6 h</td></tr><tr><td>AIR_FREIGHT</td><td>Temperature-controlled air freight</td><td><span class="pill info">Yes</span></td><td>1 250</td><td>4 h</td></tr><tr><td>STANDARD_TRUCK</td><td>Standard truck</td><td><span class="pill muted">No</span></td><td>210</td><td>14 h</td></tr><tr><td>COURIER</td><td>Specialised courier</td><td><span class="pill muted">No</span></td><td>320</td><td>2 h</td></tr></tbody></table></div></div>
+    </div>
+  </div>
+</div>
+
+      <div class="footer-note">
+        <span>Static wireframe &mdash;nothing is saved, no backend is called.</span>
+        <span class="tag">UC4</span><span class="tag">HMI-04-01</span><span class="tag">sites &middot; products &middot; batches &middot; suppliers &middot; transport</span>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

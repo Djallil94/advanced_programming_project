@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerts &mdash;Solvana Supply Chain Command Center</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <strong>Solvana Pharma</strong>
+      <span>Supply Chain Command Center</span>
+      <div class="role-tag">Administrator</div>
+    </div>
+    <nav class="nav">
+      <div class="section">My workspace</div>
+      <a href="dashboard.html">Dashboard<span class="uc">UC5</span></a><a href="users.html">Manage users<span class="uc">UC2</span></a><a href="data.html">Reference data<span class="uc">UC4</span></a><a class="active" href="alerts.html">Alerts<span class="uc">UC3</span></a>
+      <div class="section">Session</div>
+      <a href="index.html">Switch profile<span class="uc">demo</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      Wireframe demo &mdash;static pages, no API.<br>
+      <a href="index.html">All profiles</a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">Solvana / <strong>Alerts</strong></div>
+      <div class="spacer"></div>
+      <button type="button" class="icon-btn" data-demo="3 open alerts: 1 low stock, 1 near expiry, 1 delay">Alerts 3</button>
+      <div class="user-chip"><span class="avatar">JM</span>Julien Moreau &middot; Administrator</div>
+    </header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Alerts</h1>
+          <div class="subtitle">UC3 &mdash; configure the alert rules and follow every alert of the network. Thresholds are a team decision: they are written here and justified in the report (brief F5).</div>
+        </div>
+        <div class="actions"><button class="btn btn-primary" data-demo="New alert rule (demo).">+ New rule</button></div>
+      </div>
+      
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><h2>Alerts</h2><span class="meta">5 in the last 7 days</span></div>
+            <div class="toolbar">
+              <input class="input" type="search" placeholder="Search an alert" data-filter="#t-alerts">
+              <select class="select"><option>All types</option><option>Low stock</option><option>Near expiry</option><option>Temperature</option><option>Delay</option><option>Recall</option></select>
+              <select class="select"><option>All statuses</option><option>Open</option><option>Acknowledged</option><option>Closed</option></select>
+            </div>
+            <div id="t-alerts"><div class="table-wrap"><table class="actions"><thead><tr><th>Type</th><th>Subject</th><th>Where</th><th>Detail</th><th>Raised</th><th>Status</th><th class="actions"></th></tr></thead><tbody><tr><td><span class="pill warn">Low stock</span></td><td>Amoxicilline 1g</td><td>Pharmacie du Parc &mdash; Paris</td><td>12 units, threshold 40</td><td>2 h ago</td><td><span class="pill warn">Open</span></td><td class="actions"><button class="btn btn-sm" data-demo="Acknowledged (demo).">Ack</button></td></tr><tr><td><span class="pill warn">Near expiry</span></td><td>B-2026-118 &middot; Vaxigrip Tetra</td><td>DC Lyon</td><td>expires 2026-12-30 (21 days)</td><td>3 h ago</td><td><span class="pill warn">Open</span></td><td class="actions"><button class="btn btn-sm" data-demo="Acknowledged (demo).">Ack</button></td></tr><tr><td><span class="pill danger">Temperature</span></td><td>Cold room 2 &middot; DC Frankfurt</td><td>5 h ago</td><td><span class="pill warn">Open</span></td><td class="actions"><button class="btn btn-sm" data-demo="Acknowledged (demo).">Ack</button></td></tr><tr><td><span class="pill info">Delay</span></td><td>SHP-2026-1092 &middot; late 4 h</td><td>yesterday</td><td><span class="pill info">Acknowledged</span></td><td class="actions"><button class="btn btn-sm" data-demo="Alert closed (demo).">Close</button></td></tr><tr><td><span class="pill danger">Recall</span></td><td>B-2025-871</td><td>Network-wide (7 sites)</td><td>quality issue QI-2026-014</td><td>2 days ago</td><td><span class="pill muted">Closed</span></td><td class="actions"><a class="btn btn-sm" href="recall.html">Open recall</a></td></tr></tbody></table></div></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Rules</h2><button class="btn btn-sm" data-demo="Edit a rule (demo).">Edit</button></div>
+            <div class="table-wrap"><table class=""><thead><tr><th>Rule</th><th>Threshold</th><th>Notified</th><th>Channel</th><th>State</th></tr></thead><tbody><tr><td>Low stock</td><td>quantity &lt; threshold of the stock line</td><td>Site + regional planner</td><td>Email + in-app</td><td><span class="pill ok">Enabled</span></td></tr><tr><td>Near expiry</td><td>expiry date &le; 30 days</td><td>Site + quality officer</td><td>Email + in-app</td><td><span class="pill ok">Enabled</span></td></tr><tr><td>Temperature</td><td>reading &gt; 8 &deg;C for 10 min</td><td>Quality officer + DC manager</td><td>SMS + in-app</td><td><span class="pill ok">Enabled</span></td></tr><tr><td>Delivery delay</td><td>estimated arrival exceeded by 2 h</td><td>Regional planner</td><td>In-app</td><td><span class="pill ok">Enabled</span></td></tr><tr><td>Recall</td><td>always immediate, no threshold</td><td>Every site holding the batch</td><td>Email + SMS + in-app</td><td><span class="pill ok">Enabled</span></td></tr><tr><td>Expired stock</td><td>expiry date passed, still in stock</td><td>Site + quality officer</td><td>In-app</td><td><span class="pill muted">Disabled</span></td></tr></tbody></table></div>
+          </div>
+        </div>
+        
+      <div class="footer-note">
+        <span>Static wireframe &mdash;nothing is saved, no backend is called.</span>
+        <span class="tag">UC3</span><span class="tag">HMI-03-01</span><span class="tag">thresholds defined and justified by the team</span>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

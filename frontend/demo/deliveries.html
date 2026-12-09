@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incoming deliveries &mdash;Solvana Supply Chain Command Center</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <strong>Solvana Pharma</strong>
+      <span>Supply Chain Command Center</span>
+      <div class="role-tag">Pharmacist / Site Manager</div>
+    </div>
+    <nav class="nav">
+      <div class="section">My workspace</div>
+      <a href="stock.html">Site stock<span class="uc">UC11</span></a><a class="active" href="deliveries.html">Incoming deliveries<span class="uc">UC10</span></a><a href="request.html">Replenishment request<span class="uc">UC13</span></a>
+      <div class="section">Session</div>
+      <a href="index.html">Switch profile<span class="uc">demo</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      Wireframe demo &mdash;static pages, no API.<br>
+      <a href="index.html">All profiles</a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">Solvana / <strong>Incoming deliveries</strong></div>
+      <div class="spacer"></div>
+      <button type="button" class="icon-btn" data-demo="3 open alerts: 1 low stock, 1 near expiry, 1 delay">Alerts 3</button>
+      <div class="user-chip"><span class="avatar">AD</span>Amina Diallo &middot; Pharmacist</div>
+    </header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Incoming deliveries</h1>
+          <div class="subtitle">UC10 — the shipments coming to your site and their arrival time. Receiving a delivery is what puts a batch in your stock, so this screen is where traceability starts.</div>
+        </div>
+        <div class="actions"></div>
+      </div>
+      
+<div class="split">
+  <div class="card">
+    <div class="card-head"><h2>Coming to your site</h2><span class="meta">next 7 days</span></div>
+    <div class="card-body">
+      <ul class="timeline">
+        <li class="done">
+          <div class="strong">SHP-2026-1093 · from DC Lyon · in transit</div>
+          <div class="when">Estimated arrival today 14:30 · REFRIGERATED_TRUCK · 60 units of Amoxicilline 1g</div>
+          <div style="margin-top:6px"><span class="pill ok">Cold chain ok</span> <span class="pill info">1 batch to scan</span></div>
+        </li>
+        <li>
+          <div class="strong">SHP-2026-1101 · from DC Lyon · planned</div>
+          <div class="when">Tomorrow 09:00 · STANDARD_TRUCK · 40 units of Paracetamol 500mg</div>
+          <div style="margin-top:6px"><span class="pill warn">Planned</span></div>
+        </li>
+        <li>
+          <div class="strong">SHP-2026-1105 · from DC Frankfurt · planned</div>
+          <div class="when">Friday 11:15 · AIR_FREIGHT · 30 units of Insulin Glargine</div>
+          <div style="margin-top:6px"><span class="pill warn">Planned</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Receive SHP-2026-1093</h2><span class="meta">HMI-10-02</span></div>
+    <div class="card-body">
+      <dl class="kv">
+        <dt>Order</dt><dd>ORD-2026-0451 · 60 units</dd>
+        <dt>Product</dt><dd>Amoxicilline 1g</dd>
+        <dt>Batch to receive</dt><dd>B-2026-118 · exp. 2026-12-30</dd>
+        <dt>Transport</dt><dd>Refrigerated truck · 2–8 °C</dd>
+        <dt>Temperature log</dt><dd>6.2 °C … 7.1 °C — within range</dd>
+      </dl>
+      <div class="banner plain" style="margin:14px 0">
+        <span class="ico">✓</span><span>Three checks before accepting: seal intact, temperature in range, batch number matches the order.</span>
+      </div>
+      <div class="form">
+        <label class="check"><input type="checkbox" checked> Seal intact</label>
+        <label class="check"><input type="checkbox" checked> Temperature log within 2–8 °C</label>
+        <label class="check"><input type="checkbox"> Batch number checked against the boxes</label>
+        <div class="field" style="margin-top:6px">
+          <label>Received quantity</label>
+          <input class="input" type="number" value="60">
+          <div class="hint">A difference must be declared: it becomes a quality issue (UC14).</div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" data-demo="Delivery refused (demo) — a refusal creates a quality issue.">Refuse</button>
+          <button class="btn btn-primary" data-demo="Delivery accepted (demo) — stock would increase by 60 units.">Accept the delivery</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      <div class="footer-note">
+        <span>Static wireframe &mdash;nothing is saved, no backend is called.</span>
+        <span class="tag">UC10</span><span class="tag">HMI-10-02</span><span class="tag">cold chain check</span><span class="tag">batch scan</span>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

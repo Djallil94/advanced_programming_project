@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site stock &mdash;Solvana Supply Chain Command Center</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <strong>Solvana Pharma</strong>
+      <span>Supply Chain Command Center</span>
+      <div class="role-tag">Pharmacist / Site Manager</div>
+    </div>
+    <nav class="nav">
+      <div class="section">My workspace</div>
+      <a class="active" href="stock.html">Site stock<span class="uc">UC11</span></a><a href="deliveries.html">Incoming deliveries<span class="uc">UC10</span></a><a href="request.html">Replenishment request<span class="uc">UC13</span></a>
+      <div class="section">Session</div>
+      <a href="index.html">Switch profile<span class="uc">demo</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      Wireframe demo &mdash;static pages, no API.<br>
+      <a href="index.html">All profiles</a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">Solvana / <strong>Site stock</strong></div>
+      <div class="spacer"></div>
+      <button type="button" class="icon-btn" data-demo="3 open alerts: 1 low stock, 1 near expiry, 1 delay">Alerts 3</button>
+      <div class="user-chip"><span class="avatar">AD</span>Amina Diallo &middot; Pharmacist</div>
+    </header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Site stock</h1>
+          <div class="subtitle">UC12 — real-time stock of your site across all channels. UC11 (manage stock) always starts here: you see what you hold, batch by batch, before you change anything.</div>
+        </div>
+        <div class="actions"><button class="btn" data-demo="Scan a batch barcode (demo).">Scan batch</button></div>
+      </div>
+      
+        <div class="banner info"><span class="ico">i</span>
+          <span>Pharmacie Bellecour — Lyon · Client (pharmacy) · 5 km from DC Lyon. You only ever see your own site.</span></div>
+        
+<div class="stats">
+  <div class="stat"><div class="k">Units in stock</div><div class="v">8 420</div><div class="d">all batches, all channels</div></div>
+  <div class="stat"><div class="k">Batches held</div><div class="v">142</div><div class="d">of 58 products</div></div>
+  <div class="stat"><div class="k">Expiring in 30 days</div><div class="v">3</div><div class="d up">use these first (FEFO)</div></div>
+  <div class="stat"><div class="k">Below threshold</div><div class="v">2</div><div class="d up">Amoxicilline, Salbutamol</div></div>
+</div>
+
+        <div class="split" style="margin-top:16px">
+          <div class="card">
+            <div class="card-head"><h2>Batches in stock</h2><span class="meta">sorted by expiry date (FEFO)</span></div>
+            <div class="toolbar">
+              <input class="input" type="search" placeholder="Search a product or a batch" data-filter="#t-stock">
+              <select class="select"><option>All statuses</option><option>Released</option><option>Expired</option><option>Recalled</option></select>
+            </div>
+            <div id="t-stock">
+            <div class="table-wrap"><table class="actions"><thead><tr><th>Product</th><th>Batch</th><th class="num">Quantity</th><th>Expiry</th><th>Status</th><th class="actions"></th></tr></thead><tbody><tr><td>Vaxigrip Tetra</td><td>B-2026-118</td><td class="num">120</td><td>2026-12-30</td><td><span class="pill warn">Expires in 21 days</span></td><td class="actions"><button class="btn btn-sm" data-demo="Batch detail: movements, expiry, recall status (demo).">Detail</button></td></tr><tr><td>Insulin Glargine</td><td>B-2026-042</td><td class="num">85</td><td>2027-04-18</td><td><span class="pill ok">Released</span></td><td class="actions"><button class="btn btn-sm" data-demo="Batch detail (demo).">Detail</button></td></tr><tr><td>Paracetamol 500mg</td><td>B-2026-203</td><td class="num">640</td><td>2027-08-01</td><td><span class="pill ok">Released</span></td><td class="actions"><button class="btn btn-sm" data-demo="Batch detail (demo).">Detail</button></td></tr><tr><td>Amoxicilline 1g</td><td>B-2025-871</td><td class="num">0</td><td>2026-11-30</td><td><span class="pill danger">Recalled</span></td><td class="actions"><button class="btn btn-sm" data-demo="A recalled batch cannot be dispensed (demo).">Blocked</button></td></tr><tr><td>Salbutamol spray</td><td>B-2026-011</td><td class="num">40</td><td>2026-12-05</td><td><span class="pill muted">Expired</span></td><td class="actions"><button class="btn btn-sm" data-demo="Expired stock must be withdrawn (demo).">Withdraw</button></td></tr></tbody></table></div>
+            </div>
+          </div>
+          <div>
+<div class="card">
+  <div class="card-head"><h2>Update the stock</h2><span class="meta">HMI-11-02</span></div>
+  <div class="card-body">
+    <div class="form">
+      <div class="field">
+        <label>Batch</label>
+        <select class="select"><option>B-2026-118 · Vaxigrip Tetra (120)</option><option>B-2026-042 · Insulin Glargine (85)</option><option>B-2026-203 · Paracetamol 500mg (640)</option></select>
+      </div>
+      <div class="row">
+        <div class="field"><label>Quantity</label><input class="input" type="number" value="12"></div>
+        <div class="field"><label>Movement</label><select class="select"><option>Dispense (out)</option><option>Receive (in)</option><option>Adjustment</option><option>Expired — withdraw</option></select></div>
+      </div>
+      <div class="field">
+        <label>Reason</label>
+        <input class="input" placeholder="Prescription #, delivery note, or adjustment reason">
+        <div class="hint">Every movement is written to the traceability log; that log is what a recall relies on.</div>
+      </div>
+      <div class="form-actions">
+        <button class="btn" data-demo="Reset the form (demo).">Reset</button>
+        <button class="btn btn-primary" data-demo="Stock updated (demo) — quantity and last movement would refresh.">Save the movement</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h2>Last movements</h2><a class="btn btn-sm" href="#" data-demo="Full movement log (demo).">All</a></div>
+  <div class="card-body">
+    <ul class="timeline">
+      <li class="done"><div class="strong">−12 · B-2026-118 Vaxigrip Tetra</div><div class="when">Today 10:42 · dispense · prescription #4821</div></li>
+      <li class="done"><div class="strong">+60 · B-2026-203 Paracetamol</div><div class="when">Today 08:15 · receive · delivery SHP-2026-1095</div></li>
+      <li><div class="strong">−4 · B-2026-042 Insulin Glargine</div><div class="when">Yesterday 17:30 · dispense · prescription #4818</div></li>
+      <li><div class="strong">0 · B-2025-871 Amoxicilline</div><div class="when">Yesterday 09:02 · recall block · network-wide recall</div></li>
+    </ul>
+  </div>
+</div>
+</div>
+        </div>
+        
+      <div class="footer-note">
+        <span>Static wireframe &mdash;nothing is saved, no backend is called.</span>
+        <span class="tag">UC11</span><span class="tag">UC12</span><span class="tag">HMI-11-02</span><span class="tag">site scope enforced by the API</span>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

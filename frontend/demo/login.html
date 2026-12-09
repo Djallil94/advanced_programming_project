@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in &mdash;Solvana Supply Chain Command Center</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .auth { min-height: 100vh; display: grid; place-items: center; background: var(--navy); padding: 24px; }
+  .auth-card { width: 100%; max-width: 400px; background: #fff; border-radius: 14px; box-shadow: 0 30px 70px rgba(0,0,0,.35); overflow: hidden; }
+  .auth-head { padding: 22px 24px 6px; }
+  .auth-head .logo { width: 30px; height: 30px; border-radius: 8px; background: var(--blue); color: #fff; display: grid; place-items: center; font-weight: 700; margin-bottom: 14px; }
+  .auth-head h1 { font-size: 18px; margin: 0 0 4px; }
+  .auth-head p { margin: 0; color: var(--muted); font-size: 12.5px; }
+  .auth-body { padding: 18px 24px 24px; display: grid; gap: 14px; }
+  .auth-foot { padding: 12px 24px 18px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
+  .langs { display: flex; gap: 6px; }
+  .langs span { padding: 2px 7px; border-radius: 5px; border: 1px solid var(--line); font-size: 11px; }
+  .langs span.on { background: #eaf2fb; border-color: #cfe0f2; color: var(--blue-dark); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="auth">
+  <div class="auth-card">
+    <div class="auth-head">
+      <div class="logo">S</div>
+      <h1>Supply Chain Command Center</h1>
+      <p>Solvana Pharma &mdash;sign in to your workspace</p>
+    </div>
+    <form class="auth-body" onsubmit="return false">
+      <div class="field">
+        <label for="email">Professional e-mail</label>
+        <input class="input" id="email" type="email" value="a.diallo@solvana.eu" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input class="input" id="password" type="password" value="demo-password" autocomplete="current-password">
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <label class="check" style="flex:1"><input type="checkbox" checked> Keep me signed in</label>
+        <a href="#" data-demo="Password reset is not part of the ISM use-case model yet (gap logged as UML-21).">Forgot your password?</a>
+      </div>
+      <button class="btn btn-primary" style="width:100%;height:38px" type="button"
+              data-demo="Demo: the real login will call POST /auth/login. Choose a profile on the next screen.">Log in</button>
+      <div class="hint muted" style="font-size:12px">
+        Demo accounts &mdash;Administrator: j.moreau@solvana.eu &middot; Regional planner: m.lefevre@solvana.eu &middot;
+        Quality: s.rossi@solvana.eu &middot; Supplier: l.haddad@sanofi.example
+      </div>
+    </form>
+    <div class="auth-foot">
+      <div class="langs"><span class="on">EN</span><span>FR</span><span>DE</span><span>IT</span><span>ES</span></div>
+      <div style="margin-top:8px">Multilingual interface is an optional feature of the brief.</div>
+    </div>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
