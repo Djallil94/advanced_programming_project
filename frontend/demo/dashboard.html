@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network dashboard &mdash;Solvana Supply Chain Command Center</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <strong>Solvana Pharma</strong>
+      <span>Supply Chain Command Center</span>
+      <div class="role-tag">Administrator</div>
+    </div>
+    <nav class="nav">
+      <div class="section">My workspace</div>
+      <a class="active" href="dashboard.html">Dashboard<span class="uc">UC5</span></a><a href="users.html">Manage users<span class="uc">UC2</span></a><a href="data.html">Reference data<span class="uc">UC4</span></a><a href="alerts.html">Alerts<span class="uc">UC3</span></a>
+      <div class="section">Session</div>
+      <a href="index.html">Switch profile<span class="uc">demo</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      Wireframe demo &mdash;static pages, no API.<br>
+      <a href="index.html">All profiles</a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">Solvana / <strong>Network dashboard</strong></div>
+      <div class="spacer"></div>
+      <button type="button" class="icon-btn" data-demo="3 open alerts: 1 low stock, 1 near expiry, 1 delay">Alerts 3</button>
+      <div class="user-chip"><span class="avatar">JM</span>Julien Moreau &middot; Administrator</div>
+    </header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Network dashboard</h1>
+          <div class="subtitle">UC5 &mdash; indicators chosen by the team: stock below threshold, batches near expiry, shipments in progress, open alerts. Only three of them are shown on the home page; the fourth is the alert queue.</div>
+        </div>
+        <div class="actions"><a class="btn" href="users.html">Manage users</a><button class="btn btn-primary" data-demo="Export (demo): the dashboard would export the current view as CSV.">Export</button></div>
+      </div>
+      
+        <div class="banner info"><span class="ico">i</span>
+          <span>Dashboard indicators are a team decision (brief F2 requires 3&ndash;4 indicators, chosen and justified). This page shows the four we propose.</span></div>
+        
+<div class="stats">
+  <div class="stat"><div class="k">Sites below threshold</div><div class="v">12</div>
+    <div class="d up">of 258 sites &middot; 3 more than last week</div></div>
+  <div class="stat"><div class="k">Batches expiring in 30 days</div><div class="v">7</div>
+    <div class="d">across 4 sites &middot; 1 850 units</div></div>
+  <div class="stat"><div class="k">Shipments in transit</div><div class="v">18</div>
+    <div class="d down">2 delivered today</div></div>
+  <div class="stat"><div class="k">Open alerts</div><div class="v">3</div>
+    <div class="d up">1 temperature, 2 stock</div></div>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:16px;align-items:start;margin-top:16px">
+<div class="card">
+  <div class="card-head"><h2>Shipments per day</h2><span class="meta">this week &middot; all sites</span></div>
+  <div class="card-body">
+    <div class="bars"><div class="bar" style="height:42%"><span>Mon</span></div><div class="bar" style="height:58%"><span>Tue</span></div><div class="bar hot" style="height:74%"><span>Wed</span></div><div class="bar" style="height:51%"><span>Thu</span></div><div class="bar hot" style="height:96%"><span>Fri</span></div><div class="bar" style="height:33%"><span>Sat</span></div><div class="bar" style="height:21%"><span>Sun</span></div></div>
+    <div style="height:22px"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h2>Latest alerts</h2><a class="btn btn-sm" href="alerts.html">All alerts</a></div>
+  <ul style="list-style:none;margin:0;padding:0"><li style="display:flex;gap:10px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line)"><span class="pill warn">Low stock</span><div style="flex:1;min-width:0"><div class="strong" style="font-size:12.5px">Amoxicilline 1g &middot; Pharmacie du Parc</div><div class="muted" style="font-size:11.5px">2 h ago</div></div></li><li style="display:flex;gap:10px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line)"><span class="pill warn">Near expiry</span><div style="flex:1;min-width:0"><div class="strong" style="font-size:12.5px">B-2026-118 &middot; DC Lyon</div><div class="muted" style="font-size:11.5px">3 h ago</div></div></li><li style="display:flex;gap:10px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line)"><span class="pill danger">Temperature</span><div style="flex:1;min-width:0"><div class="strong" style="font-size:12.5px">Cold room 2 &middot; DC Frankfurt</div><div class="muted" style="font-size:11.5px">5 h ago</div></div></li><li style="display:flex;gap:10px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line)"><span class="pill info">Delay</span><div style="flex:1;min-width:0"><div class="strong" style="font-size:12.5px">SHP-2026-1092 &middot; late 4 h</div><div class="muted" style="font-size:11.5px">yesterday</div></div></li></ul>
+</div>
+</div><div style="margin-top:16px">
+<div class="card">
+  <div class="card-head"><h2>Sites below threshold</h2><span class="meta">next to refill</span></div>
+  <div class="table-wrap"><table class="num"><thead><tr><th>Site</th><th>Product</th><th class="num">Stock / threshold</th><th class="num">Proposed</th></tr></thead><tbody><tr><td>Pharmacie du Parc &mdash; Paris</td><td>Paracetamol 500mg</td><td class="num">30 / 60</td><td class="num">80</td></tr><tr><td>Pharmacie Bellecour &mdash; Lyon</td><td>Amoxicilline 1g</td><td class="num">12 / 40</td><td class="num">60</td></tr><tr><td>CHU Lyon Sud</td><td>Vaxigrip Tetra</td><td class="num">5 / 20</td><td class="num">30</td></tr></tbody></table></div></div></div>
+<div class="grid" style="margin-top:16px">
+  <div class="card"><div class="card-body">
+    <div class="strong">Manage users</div>
+    <div class="muted" style="font-size:12.5px;margin:4px 0 10px">312 accounts &middot; 4 pending activation</div>
+    <a class="btn btn-sm" href="users.html">Open UC2</a>
+  </div></div>
+  <div class="card"><div class="card-body">
+    <div class="strong">Reference data</div>
+    <div class="muted" style="font-size:12.5px;margin:4px 0 10px">258 sites &middot; 1 204 products &middot; 10 suppliers</div>
+    <a class="btn btn-sm" href="data.html">Open UC4</a>
+  </div></div>
+  <div class="card"><div class="card-body">
+    <div class="strong">Alert rules</div>
+    <div class="muted" style="font-size:12.5px;margin:4px 0 10px">6 rules &middot; 3 open alerts</div>
+    <a class="btn btn-sm" href="alerts.html">Open UC3</a>
+  </div></div>
+</div>
+
+      <div class="footer-note">
+        <span>Static wireframe &mdash;nothing is saved, no backend is called.</span>
+        <span class="tag">UC5</span><span class="tag">HMI-05-01</span><span class="tag">dashboard</span>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

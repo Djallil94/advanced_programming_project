@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replenishment &mdash;Solvana Supply Chain Command Center</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <strong>Solvana Pharma</strong>
+      <span>Supply Chain Command Center</span>
+      <div class="role-tag">Regional Planner</div>
+    </div>
+    <nav class="nav">
+      <div class="section">My workspace</div>
+      <a class="active" href="replenishment.html">Replenishment<span class="uc">UC7</span></a><a href="shipments.html">Shipments<span class="uc">UC8</span></a>
+      <div class="section">Session</div>
+      <a href="index.html">Switch profile<span class="uc">demo</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      Wireframe demo &mdash;static pages, no API.<br>
+      <a href="index.html">All profiles</a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">Solvana / <strong>Replenishment</strong></div>
+      <div class="spacer"></div>
+      <button type="button" class="icon-btn" data-demo="3 open alerts: 1 low stock, 1 near expiry, 1 delay">Alerts 3</button>
+      <div class="user-chip"><span class="avatar">ML</span>Marc Lef&egrave;vre &middot; Regional Planner</div>
+    </header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Replenishment</h1>
+          <div class="subtitle">UC7 — follow and validate the just-in-time orders of the sites of your region. Stock closest to expiry goes first (FEFO); nothing is ordered above the site threshold without a reason.</div>
+        </div>
+        <div class="actions"></div>
+      </div>
+      
+        <div class="banner info"><span class="ico">i</span>
+          <span>Automatic proposals come from the stock threshold (UC4 data). Exceptional requests come from a pharmacist (UC13) and always need your review.</span></div>
+        
+<div class="stats">
+  <div class="stat"><div class="k">Proposals this week</div><div class="v">24</div><div class="d">6 above threshold yesterday</div></div>
+  <div class="stat"><div class="k">Sites below threshold</div><div class="v">5</div><div class="d up">in your region (of 62)</div></div>
+  <div class="stat"><div class="k">Units to ship</div><div class="v">1 860</div><div class="d">FEFO applied on every line</div></div>
+  <div class="stat"><div class="k">Exceptional requests</div><div class="v">2</div><div class="d">waiting for your review</div></div>
+</div>
+
+        <div class="stack" style="margin-top:16px">
+          <div class="card">
+            <div class="card-head"><h2>Proposals</h2><span class="meta">region Auvergne-Rhône-Alpes</span></div>
+            <div class="toolbar">
+              <input class="input" type="search" placeholder="Search an order or a site" data-filter="#t-repl">
+              <select class="select"><option>All statuses</option><option>Proposed</option><option>Approved</option><option>Shipped</option><option>Pending review</option></select>
+            </div>
+            <div id="t-repl"><div class="table-wrap"><table class="actions"><thead><tr><th>Order</th><th>Site</th><th>Product</th><th class="num">Stock / threshold</th><th class="num">Qty</th><th>Batch suggested (FEFO)</th><th>Type</th><th>Status</th><th class="actions"></th></tr></thead><tbody><tr><td>ORD-2026-0451</td><td>Pharmacie Bellecour — Lyon</td><td>Amoxicilline 1g</td><td class="num">12 / 40</td><td class="num">60</td><td>B-2026-118<br><span class='muted'>exp. 2026-12-30</span></td><td><span class="pill info">Automatic</span></td><td><span class="pill warn">Proposed</span></td><td class="actions"><button class="btn btn-sm btn-primary" data-demo="Proposal approved (demo) — the order moves to VALIDATED.">Approve</button><button class="btn btn-sm" data-demo="Adjust the quantity (demo).">Adjust</button></td></tr><tr><td>ORD-2026-0452</td><td>CHU Lyon Sud</td><td>Insulin Glargine</td><td class="num">8 / 25</td><td class="num">40</td><td>B-2026-042<br><span class='muted'>exp. 2027-04-18</span></td><td><span class="pill info">Automatic</span></td><td><span class="pill ok">Approved</span></td><td class="actions"><button class="btn btn-sm" data-demo="Already approved (demo).">View</button></td></tr><tr><td>ORD-2026-0447</td><td>Pharmacie du Parc — Paris</td><td>Paracetamol 500mg</td><td class="num">30 / 60</td><td class="num">80</td><td>B-2026-203<br><span class='muted'>exp. 2027-08-01</span></td><td><span class="pill info">Automatic</span></td><td><span class="pill ok">Shipped</span></td><td class="actions"><button class="btn btn-sm" data-demo="Follow the shipment (demo).">Track</button></td></tr><tr><td>ORD-2026-0453</td><td>CHU Lyon Sud</td><td>Vaxigrip Tetra</td><td class="num">5 / 20</td><td class="num">30</td><td>B-2026-118<br><span class='muted'>exp. 2026-12-30</span></td><td><span class="pill warn">Exceptional</span></td><td><span class="pill warn">Pending review</span></td><td class="actions"><button class="btn btn-sm btn-primary" data-demo="Exceptional request validated (demo).">Validate</button><button class="btn btn-sm" data-demo="Reject the request (demo).">Reject</button></td></tr></tbody></table></div></div>
+          </div>
+          
+<div class="card">
+  <div class="card-head"><h2>FEFO — first expired, first out</h2><span class="meta">the rule behind every line</span></div>
+  <div class="card-body">
+    <ol style="margin:0;padding-left:18px;font-size:13px;line-height:1.7">
+      <li>Take the batches of the product available at the shipping site.</li>
+      <li>Drop the expired and the recalled batches.</li>
+      <li>Sort the rest by expiry date, closest first.</li>
+      <li>Allocate until the requested quantity is reached — a line may span two batches.</li>
+    </ol>
+    <div class="banner plain" style="margin:12px 0 0">
+      <span class="ico">!</span><span>The rule is visible on every proposal: the batch column is not a suggestion, it is the FEFO result.</span>
+    </div>
+  </div>
+</div>
+
+        </div>
+        
+      <div class="footer-note">
+        <span>Static wireframe &mdash;nothing is saved, no backend is called.</span>
+        <span class="tag">UC7</span><span class="tag">HMI-07-01</span><span class="tag">FEFO</span><span class="tag">region scope</span>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipments &mdash;Solvana Supply Chain Command Center</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <strong>Solvana Pharma</strong>
+      <span>Supply Chain Command Center</span>
+      <div class="role-tag">Regional Planner</div>
+    </div>
+    <nav class="nav">
+      <div class="section">My workspace</div>
+      <a href="replenishment.html">Replenishment<span class="uc">UC7</span></a><a class="active" href="shipments.html">Shipments<span class="uc">UC8</span></a>
+      <div class="section">Session</div>
+      <a href="index.html">Switch profile<span class="uc">demo</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      Wireframe demo &mdash;static pages, no API.<br>
+      <a href="index.html">All profiles</a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">Solvana / <strong>Shipments</strong></div>
+      <div class="spacer"></div>
+      <button type="button" class="icon-btn" data-demo="3 open alerts: 1 low stock, 1 near expiry, 1 delay">Alerts 3</button>
+      <div class="user-chip"><span class="avatar">ML</span>Marc Lef&egrave;vre &middot; Regional Planner</div>
+    </header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Shipments</h1>
+          <div class="subtitle">UC8 — plan the shipments of your region. Every shipment comes with a recommended transport option balancing cost, delivery time and cold chain; UC9 reviews it and UC6 lets you change it with a justification.</div>
+        </div>
+        <div class="actions"></div>
+      </div>
+      
+        <div class="banner info"><span class="ico">i</span>
+          <span>A recommendation is not an order: it is a proposal with a cost, a delay and a cold-chain verdict. Reviewing it (UC9) is part of the flow, not an extra screen.</span></div>
+        <div class="card">
+          <div class="card-head"><h2>Shipments</h2><span class="meta">18 in transit · 6 planned</span></div>
+          <div class="toolbar">
+            <input class="input" type="search" placeholder="Search a shipment" data-filter="#t-ship">
+            <select class="select"><option>All statuses</option><option>Planned</option><option>In transit</option><option>Delivered</option><option>Incident</option></select>
+            <div class="spacer"></div>
+            <button class="btn btn-primary" data-demo="Plan a new shipment (demo) — the system computes the recommendation first.">+ Plan a shipment</button>
+          </div>
+          <div id="t-ship">
+          <div class="table-wrap"><table class="actions"><thead><tr><th>Shipment</th><th>Route</th><th>Mode</th><th class="num">Cost</th><th class="num">Delay</th><th>Cold chain</th><th>Status</th><th class="actions"></th></tr></thead><tbody><tr><td>SHP-2026-1092</td><td>Dublin → DC Lyon</td><td>AIR_FREIGHT</td><td class="num">1 250 €</td><td class="num">4 h</td><td><span class="pill info">Yes</span></td><td><span class="pill info">In transit</span></td><td class="actions"><button class="btn btn-sm" data-open="#modal-reco">Review</button></td></tr><tr><td>SHP-2026-1093</td><td>DC Lyon → Pharmacie Bellecour</td><td>REFRIGERATED_TRUCK</td><td class="num">480 €</td><td class="num">6 h</td><td><span class="pill info">Yes</span></td><td><span class="pill warn">Planned</span></td><td class="actions"><button class="btn btn-sm" data-open="#modal-reco">Review</button></td></tr><tr><td>SHP-2026-1094</td><td>DC Frankfurt → CHU Lyon Sud</td><td>STANDARD_TRUCK</td><td class="num">210 €</td><td class="num">14 h</td><td><span class="pill muted">No</span></td><td><span class="pill warn">Planned</span></td><td class="actions"><button class="btn btn-sm" data-open="#modal-reco">Review</button></td></tr><tr><td>SHP-2026-1095</td><td>DC Lyon → Pharmacie du Parc</td><td>COURIER</td><td class="num">320 €</td><td class="num">2 h</td><td><span class="pill muted">No</span></td><td><span class="pill ok">Delivered</span></td><td class="actions"><button class="btn btn-sm" data-demo="Delivery proof (demo).">Proof</button></td></tr></tbody></table></div>
+          </div>
+        </div>
+        
+<div class="modal" id="modal-reco">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Recommendation — SHP-2026-1093</h3>
+      <span class="pill muted plain">UC9</span>
+      <button class="btn btn-sm icon-btn close" data-close>✕</button>
+    </div>
+    <div class="modal-body">
+      <dl class="kv">
+        <dt>Order</dt><dd>ORD-2026-0451 · Amoxicilline 1g · 60 units</dd>
+        <dt>Batch</dt><dd>B-2026-118 · expires 2026-12-30 (FEFO)</dd>
+        <dt>Route</dt><dd>DC Lyon → Pharmacie Bellecour — Lyon</dd>
+        <dt>Product</dt><dd>Temperature sensitive — cold chain required</dd>
+      </dl>
+      <div style="height:14px"></div>
+      <div class="table-wrap"><table class="num"><thead><tr><th>Option</th><th class="num">Cost</th><th class="num">Delay</th><th>Cold chain</th><th>Verdict</th></tr></thead><tbody><tr><td>REFRIGERATED_TRUCK</td><td class="num">480 €</td><td class="num">6 h</td><td><span class="pill ok">Keeps cold chain</span></td><td><span class="pill ok">Recommended</span></td></tr><tr><td>AIR_FREIGHT</td><td class="num">1 250 €</td><td class="num">4 h</td><td><span class="pill ok">Keeps cold chain</span></td><td><span class="pill info">Allowed, +770 €</span></td></tr><tr><td>STANDARD_TRUCK</td><td class="num">210 €</td><td class="num">14 h</td><td><span class="pill danger">Breaks cold chain</span></td><td><span class="pill danger">Rejected — product is temperature sensitive</span></td></tr></tbody></table></div>
+      <div class="banner warn" style="margin:14px 0 0"><span class="ico">!</span>
+        <span>One option is rejected: the cheapest mode breaks the cold chain, which the design forbids for a temperature-sensitive product.</span></div>
+      <div style="height:14px"></div>
+      <div class="form">
+        <div class="field">
+          <label>Adjust the recommendation (UC6)</label>
+          <select class="select"><option>Keep the recommendation (REFRIGERATED_TRUCK)</option><option>Switch to AIR_FREIGHT — faster, +770 €</option></select>
+          <div class="hint">Any change must be justified; the justification is stored with the shipment.</div>
+        </div>
+        <div class="field">
+          <label>Justification <span class="req">*</span></label>
+          <textarea class="input" rows="2" placeholder="e.g. pharmacy out of stock for a vaccination campaign"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close>Cancel</button>
+      <button class="btn" data-demo="Recommendation accepted as is (demo)." data-close-modal>Accept</button>
+      <button class="btn btn-primary" data-demo="Adjustment saved (demo) — the shipment keeps the original recommendation for the audit trail." data-close-modal>Save the adjustment</button>
+    </div>
+  </div>
+</div>
+
+        
+      <div class="footer-note">
+        <span>Static wireframe &mdash;nothing is saved, no backend is called.</span>
+        <span class="tag">UC8</span><span class="tag">UC9</span><span class="tag">UC6</span><span class="tag">HMI-08-01</span>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

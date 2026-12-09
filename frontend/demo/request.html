@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replenishment request &mdash;Solvana Supply Chain Command Center</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <strong>Solvana Pharma</strong>
+      <span>Supply Chain Command Center</span>
+      <div class="role-tag">Pharmacist / Site Manager</div>
+    </div>
+    <nav class="nav">
+      <div class="section">My workspace</div>
+      <a href="stock.html">Site stock<span class="uc">UC11</span></a><a href="deliveries.html">Incoming deliveries<span class="uc">UC10</span></a><a class="active" href="request.html">Replenishment request<span class="uc">UC13</span></a>
+      <div class="section">Session</div>
+      <a href="index.html">Switch profile<span class="uc">demo</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      Wireframe demo &mdash;static pages, no API.<br>
+      <a href="index.html">All profiles</a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">Solvana / <strong>Replenishment request</strong></div>
+      <div class="spacer"></div>
+      <button type="button" class="icon-btn" data-demo="3 open alerts: 1 low stock, 1 near expiry, 1 delay">Alerts 3</button>
+      <div class="user-chip"><span class="avatar">AD</span>Amina Diallo &middot; Pharmacist</div>
+    </header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Replenishment request</h1>
+          <div class="subtitle">UC13 — ask for an order outside the automatic rules. The request is a proposal: your Regional Planner validates it, and the transport recommendation (UC8/UC9) still applies.</div>
+        </div>
+        <div class="actions"></div>
+      </div>
+      
+<div class="split">
+  <div class="card">
+    <div class="card-head"><h2>Request an exceptional replenishment</h2><span class="meta">HMI-13-01</span></div>
+    <div class="card-body">
+      <div class="banner warn"><span class="ico">!</span>
+        <span>An exceptional request bypasses the automatic threshold. It goes to your Regional Planner and must be justified — it is not a shortcut to over-order.</span></div>
+      <div class="form">
+        <div class="row">
+          <div class="field">
+            <label>Product <span class="req">*</span></label>
+            <select class="select"><option>Vaxigrip Tetra</option><option>Amoxicilline 1g</option><option>Paracetamol 500mg</option><option>Insulin Glargine</option></select>
+          </div>
+          <div class="field">
+            <label>Quantity <span class="req">*</span></label>
+            <input class="input" type="number" value="30">
+            <div class="hint">Current stock: 5 units · threshold 20.</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Urgency</label>
+            <select class="select"><option>Within 24 h</option><option>Within 48 h</option><option>This week</option></select>
+          </div>
+          <div class="field">
+            <label>Needed by</label>
+            <input class="input" type="date" value="2026-12-05">
+          </div>
+        </div>
+        <div class="field">
+          <label>Justification <span class="req">*</span></label>
+          <textarea class="input" rows="3" placeholder="e.g. vaccination campaign at the hospital next week, expected 30 extra doses"></textarea>
+          <div class="hint">The planner sees this text next to the request (UC7).</div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" data-demo="Request cancelled (demo).">Cancel</button>
+          <button class="btn btn-primary" data-demo="Request sent to Marc Lefèvre (demo) — status becomes PENDING REVIEW.">Send the request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="card-head"><h2>Your last requests</h2></div>
+      <div class="card-body tight">
+        <ul class="timeline" style="padding:16px 16px 4px">
+          <li class="done"><div class="strong">30 × Vaxigrip Tetra</div><div class="when">Today 09:20 · pending review</div></li>
+          <li><div class="strong">20 × Insulin Glargine</div><div class="when">Last week · rejected — stock was sufficient</div></li>
+          <li><div class="strong">50 × Paracetamol</div><div class="when">Last week · delivered</div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>When to use it</h2></div>
+      <div class="card-body">
+        <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.7">
+          <li>A sudden demand you can predict (campaign, epidemic, event).</li>
+          <li>A delivery you had to refuse.</li>
+          <li>A stock discrepancy you cannot explain.</li>
+        </ul>
+        <div class="muted" style="font-size:12.5px;margin-top:10px">Everything else is automatic: below the threshold, the system proposes the order itself (UC7).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      <div class="footer-note">
+        <span>Static wireframe &mdash;nothing is saved, no backend is called.</span>
+        <span class="tag">UC13</span><span class="tag">HMI-13-01</span><span class="tag">requires a justification</span>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

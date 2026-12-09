@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My orders &mdash;Solvana Supply Chain Command Center</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <strong>Solvana Pharma</strong>
+      <span>Supply Chain Command Center</span>
+      <div class="role-tag">Supplier / Carrier Partner</div>
+    </div>
+    <nav class="nav">
+      <div class="section">My workspace</div>
+      <a class="active" href="supplier-orders.html">My orders<span class="uc">UC16</span></a>
+      <div class="section">Session</div>
+      <a href="index.html">Switch profile<span class="uc">demo</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      Wireframe demo &mdash;static pages, no API.<br>
+      <a href="index.html">All profiles</a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">Solvana / <strong>My orders</strong></div>
+      <div class="spacer"></div>
+      <button type="button" class="icon-btn" data-demo="3 open alerts: 1 low stock, 1 near expiry, 1 delay">Alerts 3</button>
+      <div class="user-chip"><span class="avatar">LH</span>Lina Haddad &middot; Supplier &mdash;Sanofi</div>
+    </header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>My orders</h1>
+          <div class="subtitle">UC16 &mdash; restricted, read-only view of the orders that concern your company. No site, no stock, no patient data, no other supplier.</div>
+        </div>
+        <div class="actions"></div>
+      </div>
+      
+        <div class="banner warn"><span class="ico">!</span>
+          <span>Restricted access (a bonus feature of the brief): the API filters on your supplier id before returning anything. The screen only shows the fields the design allows.</span></div>
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><h2>Orders</h2><span class="meta">Sanofi &middot; 3 open, 42 in the last 12 months</span></div>
+            <div class="toolbar">
+              <input class="input" type="search" placeholder="Search an order" data-filter="#t-orders">
+              <select class="select"><option>All statuses</option><option>Planned</option><option>In transit</option><option>Delivered</option></select>
+            </div>
+            <div id="t-orders"><div class="table-wrap"><table class="actions"><thead><tr><th>Order</th><th>Product</th><th class="num">Quantity</th><th>Ordered on</th><th>Delivery</th><th>Status</th><th class="actions"></th></tr></thead><tbody><tr><td>ORD-2026-0451</td><td>Amoxicilline 1g</td><td class="num">60</td><td>2026-11-18</td><td>2026-11-22</td><td><span class="pill ok">Delivered</span></td><td class="actions"><button class="btn btn-sm" data-demo="Order detail (demo) &mdash; only the fields a supplier may see.">Detail</button></td></tr><tr><td>ORD-2026-0455</td><td>Paracetamol 500mg</td><td class="num">120</td><td>2026-11-25</td><td>2026-11-29</td><td><span class="pill info">In transit</span></td><td class="actions"><button class="btn btn-sm" data-demo="Order detail (demo).">Detail</button></td></tr><tr><td>ORD-2026-0460</td><td>Insulin Glargine</td><td class="num">40</td><td>2026-11-30</td><td>2026-12-04</td><td><span class="pill warn">Planned</span></td><td class="actions"><button class="btn btn-sm" data-demo="Order detail (demo).">Detail</button></td></tr></tbody></table></div></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>What you can see</h2></div>
+            <div class="card-body">
+              <table>
+                <thead><tr><th>Field</th><th>Visible</th></tr></thead>
+                <tbody>
+                  <tr><td>Order number, product, quantity</td><td><span class="pill ok">Yes</span></td></tr>
+                  <tr><td>Delivery date, status</td><td><span class="pill ok">Yes</span></td></tr>
+                  <tr><td>Shipping site (DC)</td><td><span class="pill ok">Yes</span></td></tr>
+                  <tr><td>Final pharmacy or hospital</td><td><span class="pill muted">No &mdash; aggregated only</span></td></tr>
+                  <tr><td>Stock levels, other suppliers</td><td><span class="pill muted">No</span></td></tr>
+                  <tr><td>Patient or prescription data</td><td><span class="pill danger">Never</span></td></tr>
+                </tbody>
+              </table>
+              <div class="muted" style="font-size:12.5px;margin-top:12px">
+                This table is not decoration: it is the list of fields the API may return to this profile.
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      <div class="footer-note">
+        <span>Static wireframe &mdash;nothing is saved, no backend is called.</span>
+        <span class="tag">UC16</span><span class="tag">HMI-16-01</span><span class="tag">read-only</span><span class="tag">field-level filtering</span>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

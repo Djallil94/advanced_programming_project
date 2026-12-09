@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage users &mdash;Solvana Supply Chain Command Center</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <strong>Solvana Pharma</strong>
+      <span>Supply Chain Command Center</span>
+      <div class="role-tag">Administrator</div>
+    </div>
+    <nav class="nav">
+      <div class="section">My workspace</div>
+      <a href="dashboard.html">Dashboard<span class="uc">UC5</span></a><a class="active" href="users.html">Manage users<span class="uc">UC2</span></a><a href="data.html">Reference data<span class="uc">UC4</span></a><a href="alerts.html">Alerts<span class="uc">UC3</span></a>
+      <div class="section">Session</div>
+      <a href="index.html">Switch profile<span class="uc">demo</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      Wireframe demo &mdash;static pages, no API.<br>
+      <a href="index.html">All profiles</a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">Solvana / <strong>Manage users</strong></div>
+      <div class="spacer"></div>
+      <button type="button" class="icon-btn" data-demo="3 open alerts: 1 low stock, 1 near expiry, 1 delay">Alerts 3</button>
+      <div class="user-chip"><span class="avatar">JM</span>Julien Moreau &middot; Administrator</div>
+    </header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Manage users</h1>
+          <div class="subtitle">UC2 &mdash; create, consult, modify, deactivate or reactivate an account and reset its password. The detailed specification (scenarios A1&ndash;A4, errors E1&ndash;E6, rules BR1&ndash;BR8) is in 2-Manage_User.pdf.</div>
+        </div>
+        <div class="actions"><button class="btn" data-demo="Export the user list (demo).">Export</button></div>
+      </div>
+      
+<div class="banner info"><span class="ico">i</span>
+  <span>Business rules enforced by the backend, mirrored in this screen: one role per user, a site for pharmacists and planners, a supplier for suppliers and partners, at least one active administrator, accounts are never deleted.</span></div>
+The user table, the filters and the pagination are the HMI-03 screen; the creation form is the HMI-07 screen, shown here in its error state (HMI-08).
+<div class="card">
+  <div class="toolbar">
+    <input class="input" type="search" placeholder="Search a name or an e-mail" data-filter="#users-table" data-count="#users-count">
+    <select class="select"><option>All roles</option><option>Administrator</option><option>Regional Planner</option><option>Pharmacist</option><option>Quality Officer</option><option>Supplier</option><option>Partner</option></select>
+    <select class="select"><option>All sites</option><option>Pharmacie Bellecour &mdash; Lyon</option><option>CHU Lyon Sud</option><option>DC Lyon</option></select>
+    <select class="select"><option>All statuses</option><option>Active</option><option>Pending</option><option>Inactive</option></select>
+    <div class="spacer"></div>
+    <button class="btn btn-primary" data-open="#modal-create">+ Add a user</button>
+  </div>
+  <div id="users-table">
+  <div class="table-wrap"><table class="actions"><thead><tr><th>Last name, first name</th><th>E-mail (login)</th><th>Role</th><th>Site / supplier</th><th>Status</th><th class="actions"></th></tr></thead><tbody><tr><td>Diallo, Amina</td><td>a.diallo@solvana.eu</td><td>Pharmacist</td><td>Pharmacie Bellecour &mdash; Lyon</td><td><span class="pill ok">Active</span></td><td class="actions"><button class="btn btn-sm" data-demo="User detail (HMI-06) &mdash; audit history, edit, reset password, deactivate.">View</button></td></tr><tr><td>Lef&egrave;vre, Marc</td><td>m.lefevre@solvana.eu</td><td>Regional Planner</td><td>Auvergne-Rh&ocirc;ne-Alpes</td><td><span class="pill ok">Active</span></td><td class="actions"><button class="btn btn-sm" data-demo="Edit user (demo).">Edit</button></td></tr><tr><td>Rossi, Sofia</td><td>s.rossi@solvana.eu</td><td>Quality Officer</td><td>Network-wide</td><td><span class="pill ok">Active</span></td><td class="actions"><button class="btn btn-sm" data-demo="Edit user (demo).">Edit</button></td></tr><tr><td>Petit, Thomas</td><td>t.petit@solvana.eu</td><td>Pharmacist</td><td>CHU Lyon Sud</td><td><span class="pill warn">Pending</span></td><td class="actions"><button class="btn btn-sm" data-demo="Activation e-mail resent (demo, 72 h link).">Resend link</button></td></tr><tr><td>Weber, Klaus</td><td>k.weber@solvana.eu</td><td>Regional Planner</td><td>Hessen</td><td><span class="pill muted">Inactive</span></td><td class="actions"><button class="btn btn-sm" data-demo="Reactivate (demo).">Reactivate</button></td></tr><tr><td>Haddad, Lina</td><td>l.haddad@sanofi.example</td><td>Supplier</td><td>Sanofi</td><td><span class="pill ok">Active</span></td><td class="actions"><button class="btn btn-sm" data-demo="Edit user (demo).">Edit</button></td></tr><tr><td>Novak, Petra</td><td>p.novak@dhl.example</td><td>Partner</td><td>DHL</td><td><span class="pill warn">Pending</span></td><td class="actions"><button class="btn btn-sm" data-demo="Activation e-mail resent (demo).">Resend link</button></td></tr><tr><td>Moreau, Julien</td><td>j.moreau@solvana.eu</td><td>Administrator</td><td>Network-wide</td><td><span class="pill ok">Active</span></td><td class="actions"><span class="muted" style="font-size:12px">you</span></td></tr></tbody></table></div>
+  </div>
+  <div class="pager">
+    <span id="users-count">8 results</span>
+    <div class="spacer"></div>
+    <div class="pages"><span class="page active">1</span><span class="page">2</span><span class="page">&hellip;</span><span class="page">39</span></div>
+    <span>Showing 1&ndash;8 of 312</span>
+  </div>
+</div>
+
+<div class="modal" id="modal-create">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Add a user</h3>
+      <span class="pill muted plain">HMI-07</span>
+      <button class="btn btn-sm icon-btn close" data-close>&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="banner danger"><span class="ico">!</span>
+        <span>2 errors prevent saving &mdash; the field messages below are the exact strings of the design (HMI-08).</span></div>
+      <div class="form">
+        <div class="row">
+          <div class="field invalid">
+            <label>First name <span class="req">*</span></label>
+            <input class="input" value="">
+            <div class="err">First name is mandatory (E1)</div>
+          </div>
+          <div class="field">
+            <label>Last name <span class="req">*</span></label>
+            <input class="input" value="Diallo">
+          </div>
+        </div>
+        <div class="field invalid">
+          <label>Professional e-mail <span class="req">*</span></label>
+          <input class="input" value="a.diallo@solvana.eu">
+          <div class="err">This e-mail is already used by an account (E2) &mdash; <a href="#" data-demo="Open the existing account (demo).">open it</a></div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Role <span class="req">*</span></label>
+            <select class="select"><option>Pharmacist</option><option>Regional Planner</option><option>Administrator</option><option>Quality Officer</option><option>Supplier</option><option>Partner</option></select>
+          </div>
+          <div class="field">
+            <label>Site</label>
+            <select class="select"><option>Pharmacie Bellecour &mdash; Lyon</option><option>CHU Lyon Sud</option></select>
+            <div class="hint">Required for Pharmacist and Regional Planner (BR4). Hidden for Administrator and Quality Officer.</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Phone</label>
+          <input class="input" placeholder="Optional &mdash; used for urgent alerts">
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close>Cancel</button>
+      <button class="btn btn-primary" data-demo="Blocked by the two validation errors (E1, E2). Fix them to save." data-close-modal>Save</button>
+    </div>
+  </div>
+</div>
+
+      <div class="footer-note">
+        <span>Static wireframe &mdash;nothing is saved, no backend is called.</span>
+        <span class="tag">UC2</span><span class="tag">HMI-03 &middot; HMI-07 &middot; HMI-08</span><span class="tag">A1&ndash;A4 / E1&ndash;E6 / BR1&ndash;BR8</span>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

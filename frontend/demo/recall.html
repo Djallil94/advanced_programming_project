@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network-wide recall &mdash;Solvana Supply Chain Command Center</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <strong>Solvana Pharma</strong>
+      <span>Supply Chain Command Center</span>
+      <div class="role-tag">Regulatory / Quality Officer</div>
+    </div>
+    <nav class="nav">
+      <div class="section">My workspace</div>
+      <a href="quality.html">Quality issues<span class="uc">UC14</span></a><a class="active" href="recall.html">Recalls<span class="uc">UC15</span></a>
+      <div class="section">Session</div>
+      <a href="index.html">Switch profile<span class="uc">demo</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      Wireframe demo &mdash;static pages, no API.<br>
+      <a href="index.html">All profiles</a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">Solvana / <strong>Network-wide recall</strong></div>
+      <div class="spacer"></div>
+      <button type="button" class="icon-btn" data-demo="3 open alerts: 1 low stock, 1 near expiry, 1 delay">Alerts 3</button>
+      <div class="user-chip"><span class="avatar">SR</span>Sofia Rossi &middot; Quality Officer</div>
+    </header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Network-wide recall</h1>
+          <div class="subtitle">UC15 &mdash; block a batch everywhere and warn every site that received it. Three steps: choose the batch, check the sites, confirm with a reason.</div>
+        </div>
+        <div class="actions"></div>
+      </div>
+      
+<div class="banner danger"><span class="ico">!</span>
+  <span>A network-wide recall blocks the batch everywhere and warns every site that received it. It cannot be undone &mdash; it can only be closed once every site has confirmed.</span></div>
+
+<div class="stack">
+  <div>
+    <div class="card">
+      <div class="card-head"><h2>1 &middot; Choose the batch</h2><span class="meta">UC15</span></div>
+      <div class="card-body">
+        <div class="field">
+          <label>Batch number or product</label>
+          <input class="input" value="B-2025-871" placeholder="e.g. B-2025-871">
+        </div>
+        <div style="height:12px"></div>
+        <dl class="kv">
+          <dt>Batch</dt><dd><span class="mono">B-2025-871</span> &middot; Amoxicilline 1g</dd>
+          <dt>Expiry</dt><dd>2026-11-30</dd>
+          <dt>Status</dt><dd><span class="pill ok">Released</span> &rarr; will become <span class="pill danger">Recalled</span></dd>
+          <dt>Sites that received it</dt><dd>7 &middot; 1 240 units</dd>
+          <dt>Linked case</dt><dd>QI-2026-014 &middot; discolouration, high severity</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>2 &middot; Sites affected</h2><span class="meta">every site that received the batch</span></div>
+      <div class="card-body tight">
+        <div class="table-wrap"><table class="num"><thead><tr><th></th><th>Site</th><th>Type</th><th class="num">Units received</th><th class="num">Units still in stock</th><th>Last delivery</th></tr></thead><tbody><tr><td><input type="checkbox" checked></td><td>Pharmacie du Parc &mdash; Paris</td><td>Pharmacy</td><td class="num">120</td><td class="num">86</td><td>2026-11-18</td></tr><tr><td><input type="checkbox" checked></td><td>Pharmacie Bellecour &mdash; Lyon</td><td>Pharmacy</td><td class="num">90</td><td class="num">0</td><td>2026-11-12</td></tr><tr><td><input type="checkbox" checked></td><td>CHU Lyon Sud</td><td>Hospital</td><td class="num">300</td><td class="num">210</td><td>2026-11-20</td></tr><tr><td><input type="checkbox" checked></td><td>CHU Paris Nord</td><td>Hospital</td><td class="num">250</td><td class="num">150</td><td>2026-11-15</td></tr><tr><td><input type="checkbox" checked></td><td>Online channel &mdash; FR</td><td>Online channel</td><td class="num">180</td><td class="num">95</td><td>2026-11-22</td></tr><tr><td><input type="checkbox" checked></td><td>DC Lyon</td><td>Distribution centre</td><td class="num">300</td><td class="num">0</td><td>&mdash;</td></tr><tr><td><input type="checkbox" checked></td><td>DC Frankfurt</td><td>Distribution centre</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td>&mdash;</td></tr></tbody></table></div>
+      </div>
+      <div class="pager"><span>7 sites selected</span><div class="spacer"></div><span>All will be notified by e-mail, SMS and in-app</span></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="card-head"><h2>3 &middot; Confirm</h2></div>
+      <div class="card-body">
+        <div class="form">
+          <div class="field">
+            <label>Reason <span class="req">*</span></label>
+            <textarea class="input" rows="3">Discolouration of the solution observed in 6 boxes at Pharmacie du Parc; batch QI-2026-014.</textarea>
+          </div>
+          <div class="field">
+            <label>Action at the sites</label>
+            <select class="select"><option>Quarantine and return to DC</option><option>Quarantine and destroy on site</option></select>
+          </div>
+          <div class="field">
+            <label>Type <span class="mono">RECALL</span> to confirm</label>
+            <input class="input" placeholder="RECALL">
+            <div class="hint">The confirmation is deliberate: this action cannot be undone.</div>
+          </div>
+          <div class="form-actions">
+            <button class="btn" data-demo="Recall cancelled (demo).">Cancel</button>
+            <button class="btn btn-danger" data-demo="Recall confirmed (demo) &mdash; 7 sites notified, batch blocked network-wide, audit entry written.">Trigger the recall</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Open recalls</h2></div>
+      <div class="card-body tight">
+        <div class="table-wrap"><table class="num"><thead><tr><th>Batch</th><th class="num">Sites</th><th class="num">Confirmed</th><th>Status</th></tr></thead><tbody><tr><td>B-2025-871</td><td class="num">7</td><td class="num">3 / 7</td><td><span class="pill danger">Open</span></td></tr></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      <div class="footer-note">
+        <span>Static wireframe &mdash;nothing is saved, no backend is called.</span>
+        <span class="tag">UC15</span><span class="tag">HMI-15-01</span><span class="tag">irreversible action</span>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

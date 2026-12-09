@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality issues &mdash;Solvana Supply Chain Command Center</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <strong>Solvana Pharma</strong>
+      <span>Supply Chain Command Center</span>
+      <div class="role-tag">Regulatory / Quality Officer</div>
+    </div>
+    <nav class="nav">
+      <div class="section">My workspace</div>
+      <a class="active" href="quality.html">Quality issues<span class="uc">UC14</span></a><a href="recall.html">Recalls<span class="uc">UC15</span></a>
+      <div class="section">Session</div>
+      <a href="index.html">Switch profile<span class="uc">demo</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      Wireframe demo &mdash;static pages, no API.<br>
+      <a href="index.html">All profiles</a>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">Solvana / <strong>Quality issues</strong></div>
+      <div class="spacer"></div>
+      <button type="button" class="icon-btn" data-demo="3 open alerts: 1 low stock, 1 near expiry, 1 delay">Alerts 3</button>
+      <div class="user-chip"><span class="avatar">SR</span>Sofia Rossi &middot; Quality Officer</div>
+    </header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Quality issues</h1>
+          <div class="subtitle">UC14 &mdash; record and process quality problems on batches. This is the only profile that can escalate an issue into a network-wide recall (UC15).</div>
+        </div>
+        <div class="actions"><a class="btn btn-danger" href="recall.html">Trigger a recall</a></div>
+      </div>
+      
+        <div class="banner info"><span class="ico">i</span>
+          <span>Each case keeps the batch, the reporting site, the evidence and every action taken &mdash; the trace a regulator asks for.</span></div>
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><h2>Open cases</h2><span class="meta">3 in the last 30 days</span></div>
+            <div class="toolbar">
+              <input class="input" type="search" placeholder="Search a case or a batch" data-filter="#t-issues">
+              <select class="select"><option>All severities</option><option>High</option><option>Medium</option><option>Low</option></select>
+            </div>
+            <div id="t-issues"><div class="table-wrap"><table class="actions"><thead><tr><th>Case</th><th>Batch</th><th>Issue</th><th>Severity</th><th>Impact</th><th>Status</th><th class="actions"></th></tr></thead><tbody><tr><td>QI-2026-014</td><td>B-2025-871 &middot; Amoxicilline 1g</td><td class="wrap">Discolouration reported by Pharmacie du Parc</td><td><span class="pill danger">High</span></td><td>7 sites &middot; 1 240 units</td><td><span class="pill danger">Recall triggered</span></td><td class="actions"><a class="btn btn-sm" href="recall.html">Open recall</a></td></tr><tr><td>QI-2026-013</td><td>B-2026-118 &middot; Vaxigrip Tetra</td><td class="wrap">Cold chain excursion at DC Frankfurt (9.4 &deg;C, 12 min)</td><td><span class="pill warn">Medium</span></td><td>DC Frankfurt</td><td><span class="pill warn">Under investigation</span></td><td class="actions"><button class="btn btn-sm" data-demo="Investigation notes (demo).">Investigate</button></td></tr><tr><td>QI-2026-012</td><td>B-2026-203 &middot; Paracetamol 500mg</td><td class="wrap">Damaged boxes on arrival (SHP-2026-1095)</td><td><span class="pill info">Low</span></td><td>Pharmacie Bellecour</td><td><span class="pill muted">Closed</span></td><td class="actions"><button class="btn btn-sm" data-demo="Case closed (demo).">View</button></td></tr></tbody></table></div></div>
+          </div>
+          <div>
+<div class="card">
+  <div class="card-head"><h2>Record a quality issue</h2><span class="meta">HMI-14-01</span></div>
+  <div class="card-body">
+    <div class="form">
+      <div class="row">
+        <div class="field">
+          <label>Batch <span class="req">*</span></label>
+          <select class="select"><option>B-2025-871 &middot; Amoxicilline 1g</option><option>B-2026-118 &middot; Vaxigrip Tetra</option><option>B-2026-042 &middot; Insulin Glargine</option></select>
+        </div>
+        <div class="field">
+          <label>Severity <span class="req">*</span></label>
+          <select class="select"><option>High &mdash; patient risk</option><option>Medium &mdash; quality doubt</option><option>Low &mdash; packaging</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>What was observed <span class="req">*</span></label>
+        <textarea class="input" rows="3" placeholder="Factual description: what, where, when, who reported it"></textarea>
+      </div>
+      <div class="field">
+        <label>Immediate action</label>
+        <select class="select"><option>Quarantine the batch at the reporting site</option><option>Quarantine and open a recall (UC15)</option><option>No action yet &mdash; investigating</option></select>
+      </div>
+      <div class="form-actions">
+        <button class="btn" data-demo="Issue saved as a draft (demo).">Save draft</button>
+        <button class="btn btn-primary" data-demo="Quality issue recorded (demo) &mdash; the batch is quarantined and the audit log gets an entry.">Record the issue</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+        </div>
+        
+      <div class="footer-note">
+        <span>Static wireframe &mdash;nothing is saved, no backend is called.</span>
+        <span class="tag">UC14</span><span class="tag">HMI-14-01</span><span class="tag">only profile allowed to recall</span>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

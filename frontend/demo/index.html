@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solvana Supply Chain Command Center &mdash;UI demo</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="landing">
+  <div class="banner demo">
+    <span class="ico">DEMO</span>
+    <span>Static wireframes for the five profiles of the ISM use-case model.
+    No backend, no login, no data is stored. Start with the <a href="login.html">login screen</a>.</span>
+  </div>
+
+  <h1>Supply Chain Command Center</h1>
+  <p class="lede">
+    Solvana Pharma &mdash;real-time view of stock per site and per batch, a recommended way to ship
+    every order, end-to-end traceability of every batch and proactive alerts. Pick a profile to
+    open its workspace; the pages are the screens behind UC1&ndash;C16.
+  </p>
+
+  <div class="profiles">
+      <a class="profile" href="dashboard.html">
+        <div class="who"><span class="dot"></span><h2>Administrator</h2></div>
+        <p>Full oversight of the network, its data and its users.</p>
+        <div class="links"><span>UC1 manage network</span><span>UC5 dashboard</span></div>
+      </a>
+      <a class="profile" href="replenishment.html">
+        <div class="who"><span class="dot"></span><h2>Regional Planner</h2></div>
+        <p>Replenishment and shipments of one region, plus the system recommendations.</p>
+        <div class="links"><span>UC7 replenishment</span><span>UC8 shipments</span></div>
+      </a>
+      <a class="profile" href="stock.html">
+        <div class="who"><span class="dot"></span><h2>Pharmacist / Site Manager</h2></div>
+        <p>Stock of one site, its incoming deliveries and exceptional requests.</p>
+        <div class="links"><span>UC11 stock</span><span>UC10 deliveries</span></div>
+      </a>
+      <a class="profile" href="quality.html">
+        <div class="who"><span class="dot"></span><h2>Regulatory / Quality Officer</h2></div>
+        <p>Quality issues on batches and the network-wide recall.</p>
+        <div class="links"><span>UC14 issues</span><span>UC15 recall</span></div>
+      </a>
+      <a class="profile" href="supplier-orders.html">
+        <div class="who"><span class="dot"></span><h2>Supplier / Carrier Partner</h2></div>
+        <p>Restricted, read-only view of the orders that concern the company.</p>
+        <div class="links"><span>UC16 orders</span></div>
+      </a>
+  </div>
+
+  <div class="footer-note">
+    <span>16 use cases &middot; 5 human profiles &middot; 1 secondary actor (E-mail Service, no screen)</span>
+    <span class="tag">docs/uml/use-cases</span>
+    <span class="tag">wireframe only</span>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
