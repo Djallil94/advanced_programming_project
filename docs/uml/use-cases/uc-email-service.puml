@@ -1,0 +1,30 @@
+@startuml uc-email-service
+title Use cases involving the E-mail Service (secondary actor)
+
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam usecase {
+  BackgroundColor #E8F1FB
+  BorderColor #2F5D8C
+  ArrowColor #2F5D8C
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+
+actor "Administrator" as Admin
+actor "E-mail Service" as Email <<system>>
+
+rectangle "Supply Chain Command Center" {
+  usecase "UC2 - Manage Users" as UC2
+  usecase "Send activation or\nreset link" as Send
+}
+
+Admin --> UC2
+UC2 .> Send : <<include>>
+Send --> Email
+
+
+@enduml

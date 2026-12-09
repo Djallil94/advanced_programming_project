@@ -1,0 +1,28 @@
+﻿@startuml uc-quality-officer
+title Use cases of the Regulatory / Quality Officer
+
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam usecase {
+  BackgroundColor #E8F1FB
+  BorderColor #2F5D8C
+  ArrowColor #2F5D8C
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+
+actor "Regulatory /\nQuality Officer" as Quality
+
+rectangle "Supply Chain Command Center" {
+  usecase "UC14 - Handle\nQuality Issues" as UC14
+  usecase "UC15 - Trigger\nNetwork-Wide Recall" as UC15
+}
+
+Quality --> UC14
+Quality --> UC15
+
+
+@enduml

@@ -1,0 +1,76 @@
+@startuml general-uc
+title Supply Chain Command Center — General use case diagram (team version)
+
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam usecase {
+  BackgroundColor #E8F1FB
+  BorderColor #2F5D8C
+  ArrowColor #2F5D8C
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+
+actor "Administrator" as Admin
+actor "Regional Planner" as Planner
+actor "Pharmacist /\nSite Manager" as Pharmacist
+actor "Regulatory /\nQuality Officer" as Quality
+actor "Supplier" as Supplier
+
+rectangle "Supply Chain Command Center" {
+  together {
+    usecase "UC2 - Manage Users" as UC2
+    usecase "UC3 - Manage Alerts" as UC3
+    usecase "UC4 - Manage Data" as UC4
+  }
+  usecase "UC1 - Manage Network" as UC1
+  usecase "UC5 - View Dashboard" as UC5
+
+  usecase "UC8 - Manage Shipment" as UC8
+  usecase "UC9 - Review System\nRecommendation" as UC9
+  usecase "UC6 - Adjust System\nRecommendation" as UC6
+  usecase "UC7 - Manage\nReplenishment" as UC7
+
+  usecase "UC11 - Manage Stock" as UC11
+  usecase "UC12 - View Site Stock" as UC12
+  usecase "UC10 - View Incoming\nDeliveries" as UC10
+  usecase "UC13 - Request Exceptional\nReplenishment" as UC13
+
+  usecase "UC14 - Handle\nQuality Issues" as UC14
+  usecase "UC15 - Trigger\nNetwork-Wide Recall" as UC15
+  usecase "UC16 - View Order" as UC16
+}
+
+Admin --> UC1
+Admin --> UC5
+
+UC2 --|> UC1
+UC3 --|> UC1
+UC4 --|> UC1
+
+Planner --> UC8
+Planner --> UC6
+Planner --> UC7
+UC8 <-. UC9 : <<extend>>
+
+Pharmacist --> UC11
+Pharmacist --> UC10
+Pharmacist --> UC13
+UC11 --> UC12 : <<include>>
+
+Quality --> UC14
+Quality --> UC15
+
+Supplier --> UC16
+
+legend right
+  16 use cases, 5 human actors (the 6th actor, the E-mail Service,
+  is a secondary system actor used by UC2 only — see uc-email-service).
+  UC1 is the abstract umbrella of the Administrator: UC2, UC3 and UC4
+  are its specialisations (generalization).
+endlegend
+
+@enduml

@@ -1,0 +1,33 @@
+﻿@startuml uc-regional-planner
+title Use cases of the Regional Planner
+
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam usecase {
+  BackgroundColor #E8F1FB
+  BorderColor #2F5D8C
+  ArrowColor #2F5D8C
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+
+actor "Regional Planner" as Planner
+
+rectangle "Supply Chain Command Center" {
+  usecase "UC6 - Adjust System\nRecommendation" as UC6
+  usecase "UC7 - Manage\nReplenishment" as UC7
+  usecase "UC8 - Manage Shipment" as UC8
+  usecase "UC9 - Review System\nRecommendation" as UC9
+}
+
+Planner --> UC8
+Planner --> UC6
+Planner --> UC7
+
+UC9 .> UC8 : <<extend>>
+
+
+@enduml
