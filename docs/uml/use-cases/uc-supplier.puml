@@ -1,0 +1,26 @@
+﻿@startuml uc-supplier
+title Use cases of the Supplier
+
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam usecase {
+  BackgroundColor #E8F1FB
+  BorderColor #2F5D8C
+  ArrowColor #2F5D8C
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+
+actor "Supplier" as Supplier
+
+rectangle "Supply Chain Command Center" {
+  usecase "UC16 - View Order" as UC16
+}
+
+Supplier --> UC16
+
+
+@enduml

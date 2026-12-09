@@ -1,0 +1,35 @@
+﻿@startuml uc-administrator
+title Use cases of the Administrator
+
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam usecase {
+  BackgroundColor #E8F1FB
+  BorderColor #2F5D8C
+  ArrowColor #2F5D8C
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+
+actor "Administrator" as Admin
+
+rectangle "Supply Chain Command Center" {
+  usecase "UC1 - Manage Network" as UC1
+  usecase "UC2 - Manage Users" as UC2
+  usecase "UC3 - Manage Alerts" as UC3
+  usecase "UC4 - Manage Data" as UC4
+  usecase "UC5 - View Dashboard" as UC5
+}
+
+Admin --> UC1
+Admin --> UC5
+
+UC2 --|> UC1
+UC3 --|> UC1
+UC4 --|> UC1
+
+
+@enduml
